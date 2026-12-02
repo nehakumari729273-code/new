@@ -16,9 +16,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest
 
-  # deploy:
-  #   needs: build-test
-  #   if: github.ref == 'refs/heads/main'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - run: echo "Deploying build ${{ github.sha }}"
+  deploy:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying build ${{ github.sha }}"
